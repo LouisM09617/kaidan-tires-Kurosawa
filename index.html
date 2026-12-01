@@ -1,0 +1,1243 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Kaidan : Les Ombres de Kurosawa — Projet NSI&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS pour une mise en page adaptative --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Polices japonaises et modernes --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #070709;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #e4e4e7;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-jp {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Noto Serif JP', serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Effet grain cinéma / horreur subtil */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.film-grain {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-size: 24px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Animation de tremblement lors d'une apparition effrayante */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes secousse {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { transform: translate(0, 0); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>15% { transform: translate(-6px, 3px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>30% { transform: translate(6px, -3px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>45% { transform: translate(-4px, -4px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>60% { transform: translate(4px, 4px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>75% { transform: translate(-2px, 2px); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.effet-secousse {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: secousse 0.45s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Boutons de choix narratifs */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bouton-choix {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-left: 3px solid #991b1b;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bouton-choix:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(153, 27, 27, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-left-color: #ef4444;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateX(5px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bouton-choix:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.99);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>canvas {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="min-h-screen flex flex-col justify-between relative"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="film-grain fixed inset-0 z-50"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ===================================================================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ÉCRAN 1 : PAGE D'ACCUEIL (DEVANTURE DU LYCÉE + 4 OMBRES)<span class="Apple-converted-space">              </span>--&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ===================================================================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="ecranAccueil" class="min-h-screen flex flex-col items-center justify-center p-4 relative z-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-4xl w-full bg-zinc-950/90 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Canvas d'introduction : Devanture de l'école japonaise le soir avec 4 ombres --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="relative w-full h-72 sm:h-96 bg-black border-b border-zinc-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;canvas id="canvasAccueil"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Badge supérieur --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute top-4 left-4 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-red-900/50 text-xs font-jp text-red-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>怪談 • Folklore &amp; Légendes Urbaines</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Compteur des fins débloquées --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="ouvrirModaleFins()" class="absolute top-4 right-4 bg-black/70 hover:bg-zinc-900 backdrop-blur-md px-3 py-1 rounded-full border border-zinc-700 text-xs text-amber-400 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>📜 Fins débloquées : &lt;span id="compteurFinsAccueil"&gt;0&lt;/span&gt;/5</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Présentation et bouton d'entrée --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="p-6 sm:p-8 text-center space-y-5 bg-gradient-to-b from-zinc-950 to-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-red-500 font-jp tracking-[0.25em] text-xs sm:text-sm uppercase mb-1"&gt;黒沢高校の怪談&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="font-jp font-black text-2xl sm:text-4xl text-zinc-100 tracking-wide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>KAIDAN : LES OMBRES DE KUROSAWA</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="max-w-2xl mx-auto text-xs sm:text-sm text-zinc-400 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Ce soir, vous êtes quatre amis devant les grilles du vieux lycée Kurosawa.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>La rumeur raconte qu'à minuit, les esprits du folklore japonais — &lt;em&gt;Kuchisake-onna&lt;/em&gt;, &lt;em&gt;Teke-Teke&lt;/em&gt;, &lt;em&gt;Hanako-san&lt;/em&gt;, &lt;em&gt;Aka Manto&lt;/em&gt;, &lt;em&gt;Onryō&lt;/em&gt; et &lt;em&gt;Gashadokuro&lt;/em&gt; — hantent ses couloirs.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>À peine le portail franchi, tes trois camarades disparaissent dans l'obscurité... Traverse les salles, les couloirs, le dojo et les étages pour découvrir la vérité.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Mentions du créateur sur la page d'entrée --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-md mx-auto bg-zinc-950/80 border border-zinc-800/90 rounded-xl px-4 py-2.5 text-xs text-zinc-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-red-400 font-semibold"&gt;Créé par Louis Maréchal&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-zinc-600 mx-1.5"&gt;•&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Classe de &lt;strong class="text-zinc-100"&gt;1C&lt;/strong&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-zinc-600 mx-1.5"&gt;•&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;&lt;strong class="text-zinc-100"&gt;Lycée des Nerviens&lt;/strong&gt; à &lt;strong class="text-zinc-100"&gt;Bavay&lt;/strong&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-wrap items-center justify-center gap-4 pt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="demarrerJeu()" class="px-8 py-3.5 bg-red-800 hover:bg-red-700 text-white font-jp font-bold text-sm sm:text-base rounded-xl shadow-lg shadow-red-950/60 border border-red-600/50 transition transform hover:scale-105 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ENTRER DANS LE LYCÉE</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="btnSonAccueil" onclick="basculerAudio()" class="px-4 py-3.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs sm:text-sm font-medium rounded-xl border border-zinc-700 transition cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>🔇 Audio : OFF</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ===================================================================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ÉCRAN 2 : INTERFACE DU JEU NARRATIF 2D<span class="Apple-converted-space">                                </span>--&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ===================================================================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="ecranJeu" class="hidden min-h-screen flex-col justify-between relative z-10"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Barre supérieure (HUD) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="bg-zinc-950/95 border-b border-zinc-800 px-4 py-3 sticky top-0 z-30 backdrop-blur-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="retourAccueil()" class="text-xs bg-zinc-900 hover:bg-zinc-800 text-zinc-400 px-2.5 py-1.5 rounded-lg border border-zinc-800 transition" title="Retour à la devanture"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>← Sortir</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-jp font-bold text-sm sm:text-base text-zinc-100"&gt;Lycée Kurosawa&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Compteur d'étapes / questions --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-xs bg-zinc-900 text-red-400 border border-red-900/50 px-2.5 py-1 rounded-lg font-semibold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Décision #&lt;span id="compteurEtapes"&gt;1&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Jauge de Sang-froid --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5 bg-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-xs font-semibold text-zinc-400 uppercase"&gt;Sang-froid :&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-24 sm:w-32 h-2.5 bg-zinc-800 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="barreSangFroid" class="h-full bg-emerald-500 transition-all duration-500" style="width: 100%;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="texteSangFroid" class="text-xs font-bold text-zinc-200 w-9 text-right"&gt;100%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Contrôles Son &amp; Archive des Fins --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="btnSonJeu" onclick="basculerAudio()" class="px-3 py-1.5 text-xs bg-zinc-900 hover:bg-zinc-800 text-zinc-300 rounded-lg border border-zinc-700 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>🔇 Son : OFF</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="ouvrirModaleFins()" class="px-3 py-1.5 text-xs bg-zinc-900 hover:bg-zinc-800 text-amber-400 rounded-lg border border-zinc-700 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>📜 Fins (&lt;span id="compteurFinsJeu"&gt;0&lt;/span&gt;/5)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Zone Centrale : Scène 2D + Inventaire + Narration &amp; Choix --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;main id="conteneurPrincipal" class="max-w-4xl w-full mx-auto px-4 py-4 sm:py-6 flex-grow flex flex-col gap-4"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Canvas 2D de la scène et du monstre japonais --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="relative w-full h-60 sm:h-72 md:h-80 bg-black rounded-xl overflow-hidden border border-zinc-800 shadow-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;canvas id="canvasJeu"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Nom du lieu &amp; entité --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1 rounded-md border border-zinc-800 text-xs font-jp text-zinc-200 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="w-2 h-2 rounded-full bg-red-600 animate-ping"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="titreLieu"&gt;Hall des Casiers&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Indication interactive --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute bottom-2 right-3 text-[11px] text-zinc-400 bg-black/65 px-2.5 py-0.5 rounded pointer-events-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>🔦 Orientez votre lampe avec la souris / le doigt</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Inventaire des talismans et objets spirituels --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-zinc-900/80 border border-zinc-800 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2 flex-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-xs font-semibold uppercase tracking-wider text-zinc-500"&gt;Objets spirituels :&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="listeInventaire" class="flex flex-wrap gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xs text-zinc-600 italic"&gt;Sac vide...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="reinitialiserPartie()" class="text-xs text-zinc-500 hover:text-zinc-300 underline transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Recommencer</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Boîte de texte narratif et boutons de décision --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="bg-zinc-900/95 border border-zinc-800 rounded-xl p-5 sm:p-6 shadow-xl flex-grow flex flex-col justify-between gap-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 id="titreEntite" class="font-jp font-bold text-red-400 text-sm sm:text-base mb-2 hidden"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="texteHistoire" class="text-sm sm:text-base leading-relaxed text-zinc-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Chargement...</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Liste dynamique des choix --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="conteneurChoix" class="flex flex-col gap-2.5 pt-3 border-t border-zinc-800"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;footer class="text-center py-3 text-xs text-zinc-600 border-t border-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Projet NSI — Architecture par Graphe d'États &amp; Rendu 2D HTML5 Canvas</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ===================================================================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- MODALE : BESTIAIRE &amp; ARCHIVE DES 5 FINS <span class="Apple-converted-space">                              </span>--&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ===================================================================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modaleFins" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="font-jp font-bold text-lg text-zinc-100"&gt;Archive des Fins — Kaidan&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="fermerModaleFins()" class="text-zinc-400 hover:text-white text-2xl leading-none"&gt;&amp;times;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs text-zinc-400 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Chaque rencontre avec un esprit du folklore japonais peut mener à une issue différente selon vos réponses et vos objets spirituels.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="listeFinsModal" class="space-y-2.5 mb-5"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="fermerModaleFins()" class="w-full py-2.5 bg-red-800 hover:bg-red-700 text-white text-sm font-semibold rounded-lg transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Fermer</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ===================================================================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CODE JAVASCRIPT MODULAIRE (PRÉSENTATION NSI)<span class="Apple-converted-space">                          </span>--&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ===================================================================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* MODULE 1 : ÉTAT GLOBAL DU JEU (MACHINE À ÉTATS)</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const etatJeu = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mode: "accueil",<span class="Apple-converted-space">          </span>// "accueil" ou "jeu"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sceneActuelle: "entree_casiers",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sangFroid: 100, <span class="Apple-converted-space">          </span>// Jauge de 0 à 100</p>
+<p class="p1"><span class="Apple-converted-space">            </span>etapes: 1,<span class="Apple-converted-space">                </span>// Compteur de questions / décisions prises</p>
+<p class="p1"><span class="Apple-converted-space">            </span>inventaire: [], <span class="Apple-converted-space">          </span>// Tableau de chaînes (objets récupérés)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>finsDebloquees: JSON.parse(localStorage.getItem("kaidan_kurosawa_fins")) || []</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const CATALOGUE_FINS = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: "fin_survivants", titre: "Fin 1 : L'Aube des Quatre", desc: "Après plus de 10 épreuves, tu as purifié l'autel du toit et sauvé tes trois amis." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: "fin_aka_manto", titre: "Fin 2 : Le Choix Écarlate", desc: "Tu as répondu à Aka Manto sans talisman pour te protéger." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: "fin_kuchisake", titre: "Fin 3 : Le Sourire Éternel", desc: "Tu as mal répondu à la question de Kuchisake-onna." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: "fin_piege", titre: "Fin 4 : La Cinquième Ombre", desc: "Tu as fui seul, laissant tes amis et la malédiction intacts." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: "fin_folie", titre: "Fin 5 : Terreur Absolue", desc: "Ton sang-froid est tombé à 0% face aux yōkai." }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* MODULE 2 : GRAPHE NARRATIF ENRICHI (24 NŒUDS / 10+ CHOIX PAR RUN)</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const SCENES = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 1]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entree_casiers: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Hall des Casiers (Getabako)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "casiers",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "La lourde grille du lycée Kurosawa se referme brusquement derrière toi dans un fracas métallique. Tes trois amis — Kenji, Yumi et Sora — ont disparu. Près des casiers à chaussures brille un petit miroir de poche.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "1. Ramasser le Miroir de poche et inspecter le registre d'entrée", suivant: "registre_entree", gainObjet: "Miroir de poche" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "2. Avancer prudemment vers le couloir du rez-de-chaussée", suivant: "couloir_kuchisake" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 2]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>registre_entree: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Bureau du Gardien — Entrée",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "casiers",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Sur le pupitre du gardien est ouvert un vieux cahier : chaque 13 du mois à minuit, quatre élèves entrent et un seul ressort si l'autel du toit n'est pas apaisé. Une porte mène au couloir principal.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "3. Entrer dans le couloir principal plongé dans la pénombre", suivant: "couloir_kuchisake" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "4. Vérifier les casiers fermés près de la sortie", suivant: "casiers_murmures" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 3]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>casiers_murmures: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Rangée des Casiers n°44",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "casiers",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>variationSangFroid: -10,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Derrière les fentes métalliques d'un casier, un doigt pâle tapote contre le métal. Un chuchotement glace ta nuque : « Ne regarde pas derrière toi quand tu marches... » (-10% Sang-froid)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "5. Poursuivre vers le couloir principal sans te retourner", suivant: "couloir_kuchisake" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 4 — RENCONTRE 1 : KUCHISAKE-ONNA]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>couloir_kuchisake: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Couloir du Rez-de-Chaussée",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "kuchisake",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>titreEntite: "Yōkai : Kuchisake-onna (口裂け女)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>variationSangFroid: -10,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Au bout du couloir se tient une femme en manteau beige avec un masque blanc. Elle s'approche et murmure : « Watashi... kirei ? (Suis-je belle ?) »",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>texte: "6. Répondre « Tu es ordinaire » en levant le Miroir de poche",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>suivant: "kuchisake_repoussee",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>objetRequis: "Miroir de poche"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "6. Répondre « Oui, tu es magnifique ! »", suivant: "fin_kuchisake" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "6. Répondre « Non, tu es effrayante ! » et reculer", suivant: "kuchisake_fuite" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 5]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>kuchisake_repoussee: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Couloir du Rez-de-Chaussée",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gainObjet: "Talisman Ofuda",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Décontenancée par son reflet dans le miroir, Kuchisake-onna recule dans l'ombre. Tu saisis un « Talisman Ofuda » posé sur une étagère près de la salle des professeurs.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "7. Passer par la salle des professeurs avant de monter", suivant: "salle_profs" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "7. Monter directement vers l'escalier principal", suivant: "escaliers_teketeke" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>kuchisake_fuite: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Couloir du Rez-de-Chaussée",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "kuchisake",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>variationSangFroid: -25,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Elle retire son masque, dévoilant une bouche fendue et de grands ciseaux ! Tu parviens à t'engouffrer vers la salle des professeurs en perdant ton souffle. (-25% Sang-froid)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "7. Te glisser dans la salle des professeurs", suivant: "salle_profs" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 6 — SALLE DES PROFESSEURS]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>salle_profs: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Salle des Professeurs",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Les néons grésillent au-dessus des bureaux alignés. Sur un tableau d'affichage est épinglé le plan du lycée : le Dojo est au rez-de-chaussée ouest, et l'escalier mène aux étages supérieurs.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "8. Aller d'abord au Dojo pour chercher un objet rituel", suivant: "dojo_ombre" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "8. Monter vers l'escalier principal du 2e étage", suivant: "escaliers_teketeke" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 7 — LE DOJO &amp; L'ONRYŌ]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dojo_ombre: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Dojo du Lycée",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "akamanto",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>titreEntite: "Esprit Vengeur : Onryō du Dojo (怨霊)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>variationSangFroid: -10,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Sur le tatami usé flotte une silhouette spectrale vêtue d'un hakama rouge déchiré. Une boîte d'encens sacré repose près de l'autel d'entraînement.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "9. Allumer l'Encens Sacré et le prendre avec toi", suivant: "dojo_encens", gainObjet: "Encens Sacré" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "9. Quitter rapidement le dojo vers l'escalier principal", suivant: "escaliers_teketeke" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 8]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dojo_encens: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Dojo du Lycée",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "La fumée parfumée de l'encens dissipe l'esprit vengeur du dojo et clarifie tes pensées. Il est temps de gagner les étages supérieurs.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "10. Rejoindre l'escalier principal", suivant: "escaliers_teketeke" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 9 — RENCONTRE 2 : TEKE-TEKE]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>escaliers_teketeke: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Escalier Principal (1er -&gt; 2e)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "escalier",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "teketeke",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>titreEntite: "Légende Urbaine : Teke-Teke (テケテケ)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>variationSangFroid: -15,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "*Teke... teke... teke...* Un spectre sans jambes rampe rapidement sur les marches en traînant une faux rouillée vers toi !",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>texte: "11. Poser le Talisman Ofuda sur la marche devant elle",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>suivant: "teketeke_bannie",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>objetRequis: "Talisman Ofuda"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "11. Franchir la rambarde et grimper vers le palier du 2e étage", suivant: "palier_deuxieme" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "11. Hésiter un instant sur la marche", suivant: "teketeke_attaque" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 10]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>teketeke_bannie: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Palier du 2e Étage",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gainObjet: "Sel Purificateur",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Le talisman repousse Teke-Teke dans l'ombre. Sur le palier du 2e étage, tu trouves un sachet de « Sel Purificateur » (Shio) abandonné près d'un distributeur.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "12. Inspecter la bibliothèque du 2e étage", suivant: "bibliotheque_nuit" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "12. Monter directement vers le 3e étage", suivant: "toilettes_hanako" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>teketeke_attaque: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Escalier Principal",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "escalier",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "teketeke",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>variationSangFroid: -30,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "La lame frôle ton épaule avant que tu ne te dégages vers le palier du 2e étage. (-30% Sang-froid)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "12. Rejoindre le palier du 2e étage", suivant: "palier_deuxieme" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 11 — PALIER DU 2E ÉTAGE &amp; BIBLIOTHÈQUE]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>palier_deuxieme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Palier du 2e Étage",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Le vent siffle à travers une fenêtre entrebâillée. À gauche se trouve la bibliothèque silencieuse, et plus haut l'escalier mène au 3e étage et aux toilettes.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "13. Entrer dans la bibliothèque du 2e étage", suivant: "bibliotheque_nuit" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "13. Monter vers les toilettes du 3e étage", suivant: "toilettes_hanako" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bibliotheque_nuit: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Bibliothèque Nocturne",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "couloir",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Des pages de livres tournent toutes seules sur les tables. Sur le bureau du documentaliste est posée une note : « Le sel purifie les esprits des couloirs ; la clé du toit est cachée près de la 3e cabine. »",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "14. Monter au 3e étage vers les toilettes", suivant: "toilettes_hanako" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 12 — RENCONTRE 3 : HANAKO-SAN &amp; AKA MANTO]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>toilettes_hanako: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Toilettes du 3e Étage",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "toilettes",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "hanako",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>titreEntite: "Esprit : Hanako-san &amp; Aka Manto",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Devant la 3e cabine, un rire enfantin résonne : « Asobi mashō... » Puis une voix grave demande : « Préfères-tu le papier ROUGE ou le papier BLEU ? »",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>texte: "15. Tracer un cercle de Sel Purificateur et libérer tes amis",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>suivant: "hanako_indice",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>objetRequis: "Sel Purificateur"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "15. Répondre « Papier Rouge »", suivant: "fin_aka_manto" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "15. Répondre « Papier Bleu »", suivant: "fin_aka_manto" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "15. Ignorer les voix et ouvrir la porte menant au toit", suivant: "sas_toit" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 13]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>hanako_indice: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Toilettes du 3e Étage",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "toilettes",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "hanako",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gainObjet: "Clé du Sanctuaire",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Le sel purificateur apaise les esprits. Tu ouvres la 3e cabine, délivres Yumi et Sora, et trouves la « Clé du Sanctuaire » du toit.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "16. Avancer vers le sas d'accès au toit", suivant: "sas_toit" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 14 — SAS D'ACCÈS AU TOIT]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sas_toit: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Sas de l'Escalier du Toit",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "escalier",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Derrière la porte battante, le vent nocturne hurle. Tu entends le souffle lourd d'une créature gigantesque sur le toit où Kenji a été entraîné.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "17. Pousser la porte et affronter la menace sur le toit", suivant: "toit_final" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "17. Redescendre vers la sortie extérieure sans affronter le toit", suivant: "fin_piege" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// [ÉTAPE 15 — CONFRONTATION FINALE : LE TOIT]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>toit_final: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Toit du Lycée Kurosawa",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "toit",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "gashadokuro",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>titreEntite: "Yōkai Géant : Gashadokuro (がしゃどくろ)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "Sous la lune rouge, un squelette colossal domine le toit du lycée. Kenji est au pied de l'autel shintō scellé. C'est l'épreuve ultime !",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>choix: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>texte: "18. Ouvrir l'autel avec la Clé du Sanctuaire et lever la malédiction",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>suivant: "fin_survivants",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>objetRequis: "Clé du Sanctuaire"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ texte: "18. Tenter de s'enfuir seul par l'escalier de secours", suivant: "fin_piege" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// ==================== LES 5 FINS DU JEU ====================</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fin_survivants: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Devanture du Lycée — 06:00 AM",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "fin_bonne",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>estFin: "fin_survivants",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "【 FIN 1 : L'AUBE DES QUATRE 】 L'autel shintō s'illumine et dissipe le Gashadokuro dans un tourbillon de cendres. Les grilles du lycée Kurosawa s'ouvrent enfin. Vous ressortez tous les quatre vivants alors que les premiers rayons du soleil percent l'horizon."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fin_aka_manto: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Toilettes du 3e Étage",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "fin_mauvaise",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "akamanto",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>estFin: "fin_aka_manto",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "【 FIN 2 : LE CHOIX ÉCARLATE 】 On ne répond jamais à Aka Manto... Une cape rouge sang t'enveloppe instantanément dans l'obscurité. Une nouvelle légende urbaine vient de naître au 3e étage du lycée Kurosawa."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fin_kuchisake: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Couloir du Rez-de-Chaussée",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "fin_mauvaise",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "kuchisake",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>estFin: "fin_kuchisake",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "【 FIN 3 : LE SOURIRE ÉTERNEL 】 Kuchisake-onna retire son masque et demande : « Même comme ça ? » Avant que tu ne puisses crier, l'acier froid de ses ciseaux scelle ton destin à jamais."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fin_piege: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Grilles du Lycée Kurosawa",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "fin_neutre",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "aucun",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>estFin: "fin_piege",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "【 FIN 4 : LA CINQUIÈME OMBRE 】 Tu franchis le portail seul, essoufflé. Mais en te retournant vers la façade sombre de l'école, tu aperçois quatre silhouettes immobiles derrière les barreaux qui te fixent en silence..."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fin_folie: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lieu: "Abîme des Yōkai",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor: "fin_mauvaise",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monstre: "gashadokuro",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>estFin: "fin_folie",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texte: "【 FIN 5 : TERREUR ABSOLUE 】 Ton sang-froid a atteint 0%. Submergé par les murmures des esprits japonais, ton esprit vacille et tu rejoins les ombres qui hantent le lycée Kurosawa."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* MODULE 3 : SYNTHÉTISEUR AUDIO PROCÉDURAL (WEB AUDIO API)</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let contexteAudio = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let audioActif = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function basculerAudio() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>audioActif = !audioActif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const libelle = audioActif ? "🔊 Audio : ON" : "🔇 Audio : OFF";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("btnSonAccueil").textContent = libelle;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("btnSonJeu").textContent = libelle;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (audioActif) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!contexteAudio) contexteAudio = new (window.AudioContext || window.webkitAudioContext)();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (contexteAudio.state === "suspended") contexteAudio.resume();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>jouerSon("clic");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function jouerSon(type) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!audioActif || !contexteAudio) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const t = contexteAudio.currentTime;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const osc = contexteAudio.createOscillator();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const gain = contexteAudio.createGain();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>osc.connect(gain);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gain.connect(contexteAudio.destination);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (type === "clic") {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.type = "triangle";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.frequency.setValueAtTime(130, t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.frequency.exponentialRampToValueAtTime(45, t + 0.12);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gain.gain.setValueAtTime(0.15, t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.start(t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.stop(t + 0.12);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (type === "peur") {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Dissonance grave type film d'horreur japonais</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.type = "sawtooth";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.frequency.setValueAtTime(75, t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.frequency.linearRampToValueAtTime(38, t + 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gain.gain.setValueAtTime(0.28, t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.start(t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.stop(t + 0.65);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (type === "objet") {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Carillon shintō (Suzu)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.type = "sine";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.frequency.setValueAtTime(784, t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.frequency.setValueAtTime(1046.5, t + 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gain.gain.setValueAtTime(0.14, t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.start(t);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>osc.stop(t + 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.warn("Audio bloqué par le navigateur :", err);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* MODULE 4 : MOTEUR DE RENDU 2D (CANVAS ACCUEIL + CANVAS JEU)</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const canvasAccueil = document.getElementById("canvasAccueil");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ctxAccueil = canvasAccueil.getContext("2d");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const canvasJeu = document.getElementById("canvasJeu");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ctxJeu = canvasJeu.getContext("2d");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let lampe = { x: -100, y: -100, active: false };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let frameCompteur = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function ajusterTaillesCanvas() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (canvasAccueil.parentElement) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const r1 = canvasAccueil.parentElement.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (r1.width &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>canvasAccueil.width = r1.width;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>canvasAccueil.height = r1.height;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (canvasJeu.parentElement) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const r2 = canvasJeu.parentElement.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (r2.width &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>canvasJeu.width = r2.width;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>canvasJeu.height = r2.height;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener("resize", ajusterTaillesCanvas);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Suivi de la souris / tactile pour la lampe torche en jeu</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function majLampe(clientX, clientY) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rect = canvasJeu.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lampe.x = clientX - rect.left;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lampe.y = clientY - rect.top;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lampe.active = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canvasJeu.addEventListener("mousemove", (e) =&gt; majLampe(e.clientX, e.clientY));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canvasJeu.addEventListener("touchmove", (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.touches.length &gt; 0) majLampe(e.touches[0].clientX, e.touches[0].clientY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, { passive: true });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canvasJeu.addEventListener("touchstart", (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.touches.length &gt; 0) majLampe(e.touches[0].clientX, e.touches[0].clientY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, { passive: true });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* DESSIN 1 : DEVANTURE DE L'ÉCOLE JAPONAISE LE SOIR + 4 OMBRES DEVANT</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function dessinerDevantureAccueil() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const w = canvasAccueil.width;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const h = canvasAccueil.height;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (w === 0 || h === 0) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.clearRect(0, 0, w, h);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 1. Ciel crépusculaire japonais (dégradé violet sombre vers rouge crépuscule)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ciel = ctxAccueil.createLinearGradient(0, 0, 0, h * 0.78);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ciel.addColorStop(0, "#090612");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ciel.addColorStop(0.55, "#23112b");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ciel.addColorStop(1, "#5c1926");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = ciel;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillRect(0, 0, w, h);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 2. Lune blafarde et nuages fins</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.arc(w * 0.8, h * 0.22, 26, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = "rgba(254, 243, 199, 0.85)";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 3. Bâtiment principal du lycée japonais (architecture traditionnelle moderne)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const batX = w * 0.16;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const batY = h * 0.26;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const batW = w * 0.68;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const batH = h * 0.52;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Façade principale</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = "#18181f";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillRect(batX, batY, batW, batH);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Toit en tuiles japonaises (Kawara) avec rebords courbés</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = "#0e0e14";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.moveTo(batX - 24, batY);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.quadraticCurveTo(w * 0.5, batY - 22, batX + batW + 24, batY);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.lineTo(batX + batW + 10, batY + 12);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.lineTo(batX - 10, batY + 12);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.closePath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Fronton central avec horloge ronde emblématique des écoles japonaises</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = "#20202a";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillRect(w * 0.43, batY - 14, w * 0.14, batH + 14);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Cadran de l'horloge</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.arc(w * 0.5, batY + 18, 15, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = "#fef2f2";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fill();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.strokeStyle = "#7f1d1d";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.lineWidth = 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Aiguilles sur minuit</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.moveTo(w * 0.5, batY + 18);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.lineTo(w * 0.5, batY + 8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.moveTo(w * 0.5, batY + 18);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.lineTo(w * 0.5 + 6, batY + 18);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Rangées de fenêtres de salles de classe (certaines légèrement éclairées en rouge)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cols = 6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rows = 3;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let r = 0; r &lt; rows; r++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let c = 0; c &lt; cols; c++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (c === 2 || c === 3) continue; // Espace central</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const fx = batX + 18 + c * ((batW - 36) / cols);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const fy = batY + 24 + r * 38;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const fw = (batW - 80) / cols;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const fh = 24;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Une fenêtre clignote sinistrement</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (r === 1 &amp;&amp; c === 4 &amp;&amp; Math.sin(frameCompteur * 0.08) &gt; 0.2) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ctxAccueil.fillStyle = "rgba(185, 28, 28, 0.55)";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ctxAccueil.fillStyle = "#0b0b10";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxAccueil.fillRect(fx, fy, fw, fh);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxAccueil.strokeStyle = "#3f3f46";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxAccueil.lineWidth = 1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxAccueil.strokeRect(fx, fy, fw, fh);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 4. Sol et muret d'enceinte + Portail métallique (Kōmon)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const solY = h * 0.78;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = "#09090d";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillRect(0, solY, w, h - solY);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Piliers en pierre du portail japonais avec plaque verticale</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const pilierG = w * 0.34;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const pilierD = w * 0.66;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = "#27272f";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillRect(pilierG - 14, solY - 54, 16, 54);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillRect(pilierD - 2, solY - 54, 16, 54);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Plaque verticale japonaise sur le pilier droit ("黒沢高校")</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = "#e4e4e7";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillRect(pilierD + 3, solY - 46, 6, 26);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Barreaux du portail entrouvert</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.strokeStyle = "#52525b";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.lineWidth = 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let x = pilierG + 6; x &lt; pilierD - 6; x += 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (x &gt; w * 0.46 &amp;&amp; x &lt; w * 0.54) continue; // Ouverture centrale inquiétante</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.moveTo(x, solY - 48);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.lineTo(x, solY);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 5. Deux lampadaires japonais avec halo orangé le soir</p>
+<p class="p1"><span class="Apple-converted-space">            </span>[w * 0.22, w * 0.78].forEach(lx =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fillStyle = "#18181b";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fillRect(lx - 2, solY - 75, 4, 75);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const halo = ctxAccueil.createRadialGradient(lx, solY - 75, 2, lx, solY - 75, 48);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>halo.addColorStop(0, "rgba(251, 146, 60, 0.85)");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>halo.addColorStop(1, "rgba(251, 146, 60, 0)");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fillStyle = halo;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.arc(lx, solY - 75, 48, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fill();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 6. LES QUATRE OMBRES / SILHOUETTES D'ÉLÈVES DEVANT L'ÉCOLE</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const positionsOmbres = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ x: w * 0.39, taille: 44, phase: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ x: w * 0.46, taille: 48, phase: 1.5 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ x: w * 0.54, taille: 46, phase: 3.0 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ x: w * 0.61, taille: 42, phase: 4.5 }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>positionsOmbres.forEach((ombre) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const respire = Math.sin(frameCompteur * 0.04 + ombre.phase) * 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const baseY = solY + 6;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const teteY = baseY - ombre.taille + respire;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Ombre portée au sol</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fillStyle = "rgba(0, 0, 0, 0.7)";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.ellipse(ombre.x, baseY, 11, 4, 0, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Silhouette noire de l'élève</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fillStyle = "#030305";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Corps (uniforme gakuran / sailor)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.moveTo(ombre.x - 9, baseY);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.lineTo(ombre.x - 7, teteY + 12);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.lineTo(ombre.x + 7, teteY + 12);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.lineTo(ombre.x + 9, baseY);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.closePath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Tête</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.arc(ombre.x, teteY + 5, 6.5, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxAccueil.fill();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 7. Brume légère au ras du sol</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const brume = ctxAccueil.createLinearGradient(0, solY - 15, 0, h);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>brume.addColorStop(0, "rgba(161, 161, 170, 0.04)");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>brume.addColorStop(1, "rgba(9, 9, 11, 0.85)");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillStyle = brume;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxAccueil.fillRect(0, solY - 15, w, h - solY + 15);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* DESSIN 2 : SCÈNES EN JEU + MONSTRES DU FOLKLORE JAPONAIS</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function dessinerSceneJeu() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const w = canvasJeu.width;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const h = canvasJeu.height;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (w === 0 || h === 0) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const scene = SCENES[etatJeu.sceneActuelle] || SCENES.entree_casiers;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxJeu.clearRect(0, 0, w, h);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Fond selon le décor</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scene.decor === "fin_bonne") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const aube = ctxJeu.createLinearGradient(0, 0, 0, h);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>aube.addColorStop(0, "#1e293b");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>aube.addColorStop(1, "#f59e0b");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = aube;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillRect(0, 0, w, h);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#101015";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillRect(0, 0, w, h);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Architecture du lieu</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxJeu.strokeStyle = "#3f3f46";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctxJeu.lineWidth = 2;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scene.decor === "casiers") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Rangées de casiers à chaussures japonais (Getabako)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 0; i &lt; 4; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxJeu.fillStyle = "#1f1f26";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxJeu.fillRect(w * (0.14 + i * 0.19), h * 0.25, w * 0.15, h * 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxJeu.strokeRect(w * (0.14 + i * 0.19), h * 0.25, w * 0.15, h * 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (scene.decor === "couloir" || scene.decor === "toilettes") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Perspective de couloir sombre</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.moveTo(0, 0); ctxJeu.lineTo(w * 0.35, h * 0.28);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.moveTo(w, 0); ctxJeu.lineTo(w * 0.65, h * 0.28);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.moveTo(0, h); ctxJeu.lineTo(w * 0.35, h * 0.72);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.moveTo(w, h); ctxJeu.lineTo(w * 0.65, h * 0.72);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.strokeRect(w * 0.35, h * 0.28, w * 0.3, h * 0.44);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (scene.decor === "toilettes") {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Trois portes de cabines</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>for (let i = 0; i &lt; 3; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ctxJeu.fillStyle = i === 2 ? "#3f1414" : "#1c1c22";</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ctxJeu.fillRect(w * (0.37 + i * 0.09), h * 0.34, w * 0.075, h * 0.38);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (scene.decor === "escalier") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Marches d'escalier en perspective</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let s = 0; s &lt; 8; s++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const y = h * (0.3 + s * 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxJeu.fillStyle = s % 2 === 0 ? "#1c1c24" : "#14141a";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxJeu.fillRect(w * 0.2, y, w * 0.6, h * 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxJeu.strokeRect(w * 0.2, y, w * 0.6, h * 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (scene.decor === "toit") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Pleine lune rouge et grillage</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(w * 0.72, h * 0.25, 34, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#991b1b";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.strokeStyle = "#3f3f46";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let x = 0; x &lt; w; x += 26) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctxJeu.beginPath(); ctxJeu.moveTo(x, h * 0.5); ctxJeu.lineTo(x + 12, h); ctxJeu.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// DESSIN DU MONSTRE JAPONAIS PRÉSENT DANS LA SCÈNE</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dessinerMonstre(scene.monstre, w, h);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Masque de lampe torche (sauf sur la bonne fin)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scene.decor !== "fin_bonne") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const lx = lampe.active ? lampe.x : w * 0.5 + Math.sin(frameCompteur * 0.03) * 35;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const ly = lampe.active ? lampe.y : h * 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rayon = Math.max(75, (etatJeu.sangFroid / 100) * 175);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const ombre = ctxJeu.createRadialGradient(lx, ly, rayon * 0.15, lx, ly, rayon);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ombre.addColorStop(0, "rgba(0, 0, 0, 0.02)");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ombre.addColorStop(0.7, "rgba(0, 0, 0, 0.65)");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ombre.addColorStop(1, "rgba(4, 4, 7, 0.96)");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = ombre;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillRect(0, 0, w, h);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* DESSIN VECTORIEL DES YŌKAI &amp; LÉGENDES URBAINES</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function dessinerMonstre(type, w, h) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!type || type === "aucun") return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cx = w * 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cy = h * 0.55;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const flotte = Math.sin(frameCompteur * 0.06) * 4;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (type === "kuchisake") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Silhouette de Kuchisake-onna avec longs cheveux noirs et masque blanc</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#09090b";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.ellipse(cx, cy + 15, 26, 52, 0, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Visage pâle + masque chirurgical</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#e4e4e7";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(cx, cy - 28 + flotte, 16, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Yeux perçants</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#dc2626";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillRect(cx - 8, cy - 32 + flotte, 4, 3);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillRect(cx + 4, cy - 32 + flotte, 4, 3);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Masque blanc avec ligne rouge inquiétante</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#ffffff";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillRect(cx - 11, cy - 25 + flotte, 22, 11);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.strokeStyle = "#dc2626";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.lineWidth = 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.moveTo(cx - 13, cy - 20 + flotte);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.lineTo(cx + 13, cy - 20 + flotte);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (type === "teketeke") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Spectre rampant sur les coudes au sol</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rampeX = cx + Math.sin(frameCompteur * 0.12) * 18;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#d4d4d8";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(rampeX, cy + 18, 14, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Cheveux noirs tombants</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#09090b";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillRect(rampeX - 16, cy + 12, 32, 24);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Faux métallique brillante</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.strokeStyle = "#ef4444";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.lineWidth = 3;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.moveTo(rampeX + 15, cy + 30);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.quadraticCurveTo(rampeX + 45, cy - 5, rampeX + 10, cy - 10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (type === "hanako" || type === "akamanto") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Silhouette spectrale (Jupe rouge / Cape rouge)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = type === "akamanto" ? "#991b1b" : "#b91c1c";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.moveTo(cx - 22, cy + 45 + flotte);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.lineTo(cx, cy - 25 + flotte);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.lineTo(cx + 22, cy + 45 + flotte);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.closePath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Tête pâle</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#f4f4f5";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(cx, cy - 32 + flotte, 13, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (type === "gashadokuro") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Crâne géant spectral</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "rgba(228, 228, 231, 0.25)";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(cx, cy - 10 + flotte, 42, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Orbites noires et pupilles rouges</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#09090b";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(cx - 15, cy - 12 + flotte, 10, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(cx + 15, cy - 12 + flotte, 10, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fillStyle = "#ef4444";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(cx - 15, cy - 12 + flotte, 3, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.arc(cx + 15, cy - 12 + flotte, 3, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctxJeu.fill();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Boucle d'animation principale (60 FPS)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function boucleAnimation() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>frameCompteur++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (etatJeu.mode === "accueil") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dessinerDevantureAccueil();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dessinerSceneJeu();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>requestAnimationFrame(boucleAnimation);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* MODULE 5 : TRANSITIONS D'ÉCRANS &amp; LOGIQUE DES CHOIX</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* --------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function demarrerJeu() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>jouerSon("clic");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>etatJeu.mode = "jeu";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("ecranAccueil").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("ecranJeu").classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("ecranJeu").classList.add("flex");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ajusterTaillesCanvas();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>reinitialiserPartie();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function retourAccueil() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>jouerSon("clic");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>etatJeu.mode = "accueil";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("ecranJeu").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("ecranJeu").classList.remove("flex");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("ecranAccueil").classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ajusterTaillesCanvas();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>majCompteursFins();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function reinitialiserPartie() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>etatJeu.sangFroid = 100;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>etatJeu.etapes = 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>etatJeu.inventaire = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>afficherScene("entree_casiers");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function afficherScene(idScene) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const scene = SCENES[idScene];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!scene) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>etatJeu.sceneActuelle = idScene;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 1. Variation de sang-froid</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scene.variationSangFroid) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>etatJeu.sangFroid = Math.min(100, Math.max(0, etatJeu.sangFroid + scene.variationSangFroid));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (scene.variationSangFroid &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>jouerSon("peur");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>secouerEcran();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Vérification défaite par perte totale de sang-froid</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (etatJeu.sangFroid &lt;= 0 &amp;&amp; idScene !== "fin_folie") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>afficherScene("fin_folie");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 2. Ajout d'un objet spirituel</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scene.gainObjet &amp;&amp; !etatJeu.inventaire.includes(scene.gainObjet)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>etatJeu.inventaire.push(scene.gainObjet);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>jouerSon("objet");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 3. Sauvegarde de la fin si atteinte</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scene.estFin &amp;&amp; !etatJeu.finsDebloquees.includes(scene.estFin)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>etatJeu.finsDebloquees.push(scene.estFin);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>localStorage.setItem("kaidan_kurosawa_fins", JSON.stringify(etatJeu.finsDebloquees));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 4. Mise à jour des textes et du HUD</p>
+<p class="p1"><span class="Apple-converted-space">            </span>majHUD();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("compteurEtapes").textContent = etatJeu.etapes;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("titreLieu").textContent = scene.lieu;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("texteHistoire").textContent = scene.texte;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const titreEntite = document.getElementById("titreEntite");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scene.titreEntite) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>titreEntite.textContent = scene.titreEntite;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>titreEntite.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>titreEntite.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 5. Génération des boutons de choix</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const conteneurChoix = document.getElementById("conteneurChoix");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>conteneurChoix.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (scene.estFin) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const btnRejouer = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnRejouer.className = "w-full py-3 px-4 bg-red-800 hover:bg-red-700 text-white font-semibold rounded-lg transition text-sm cursor-pointer";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnRejouer.textContent = "↻ Retenter l'expérience pour explorer une autre fin";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnRejouer.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>jouerSon("clic");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>reinitialiserPartie();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>conteneurChoix.appendChild(btnRejouer);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scene.choix.forEach(c =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Masquer si un objet spirituel précis est requis et absent</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (c.objetRequis &amp;&amp; !etatJeu.inventaire.includes(c.objetRequis)) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const btn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.className = "bouton-choix w-full text-left px-4 py-3 bg-zinc-950/85 rounded-lg text-sm text-zinc-200 flex items-center justify-between cursor-pointer";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const spanTexte = document.createElement("span");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>spanTexte.textContent = c.texte;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.appendChild(spanTexte);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (c.objetRequis) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const badge = document.createElement("span");</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>badge.className = "text-[11px] bg-amber-950 text-amber-300 border border-amber-800 px-2 py-0.5 rounded ml-2 shrink-0";</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>badge.textContent = `✦ ${c.objetRequis}`;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>btn.appendChild(badge);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>jouerSon("clic");</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>etatJeu.etapes += 1;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>afficherScene(c.suivant);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>conteneurChoix.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function majHUD() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const barre = document.getElementById("barreSangFroid");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const texte = document.getElementById("texteSangFroid");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>barre.style.width = `${etatJeu.sangFroid}%`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>texte.textContent = `${etatJeu.sangFroid}%`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (etatJeu.sangFroid &gt; 60) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>barre.className = "h-full bg-emerald-500 transition-all duration-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (etatJeu.sangFroid &gt; 30) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>barre.className = "h-full bg-amber-500 transition-all duration-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>barre.className = "h-full bg-red-600 transition-all duration-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Inventaire</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const inv = document.getElementById("listeInventaire");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>inv.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (etatJeu.inventaire.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>inv.innerHTML = '&lt;span class="text-xs text-zinc-600 italic"&gt;Sac vide...&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>etatJeu.inventaire.forEach(obj =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const tag = document.createElement("span");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tag.className = "text-xs bg-zinc-800 text-amber-300 border border-zinc-700 px-2.5 py-0.5 rounded-md font-medium";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tag.textContent = `⛩️ ${obj}`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>inv.appendChild(tag);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>majCompteursFins();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function majCompteursFins() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const nb = etatJeu.finsDebloquees.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("compteurFinsAccueil").textContent = nb;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("compteurFinsJeu").textContent = nb;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function secouerEcran() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const bloc = document.getElementById("conteneurPrincipal");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bloc.classList.remove("effet-secousse");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>void bloc.offsetWidth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bloc.classList.add("effet-secousse");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function ouvrirModaleFins() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modale = document.getElementById("modaleFins");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const liste = document.getElementById("listeFinsModal");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>liste.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>CATALOGUE_FINS.forEach(fin =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const debloquee = etatJeu.finsDebloquees.includes(fin.id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const div = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.className = `p-3 rounded-lg border ${debloquee ? "bg-zinc-800/90 border-amber-700/50" : "bg-zinc-950/70 border-zinc-800 opacity-60"}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs font-bold ${debloquee ? "text-amber-400" : "text-zinc-500"}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${debloquee ? "✓ " + fin.titre : "🔒 Fin verrouillée"}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-zinc-400 mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${debloquee ? fin.desc : "Explorez d'autres décisions face aux esprits pour la débloquer."}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>liste.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>modale.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modale.classList.add("flex");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function fermerModaleFins() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modale = document.getElementById("modaleFins");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modale.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modale.classList.remove("flex");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Lancement au chargement de la fenêtre</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ajusterTaillesCanvas();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>majCompteursFins();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>boucleAnimation();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
